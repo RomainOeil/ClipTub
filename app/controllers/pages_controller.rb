@@ -1,0 +1,50 @@
+require 'net/http'
+require 'uri'
+require 'json'
+require 'byebug'
+
+class PagesController < ApplicationController
+  before_action :set_user_data, only: [:signup, :login]
+  before_action :authenticate_user, except: [:signup, :login]
+
+  def index
+    byebug
+  end
+
+  def signup
+    uri = URI("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=#{Rails.application.credentials.firebase_api_key}")
+    response = Net::HTTP.post_form(uri, "email": @email, "password": @password)
+    data = JSON.parse(response.body)
+    session[:user_id] = data["localId"]
+    session[:data] = data
+    redirect_to index_path, notice: "You have successfully signed up" if response.is_a?(Net::HTTPSuccess)
+  end
+
+  def login
+    uri = URI("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=#{Rails.application.credentials.firebase_api_key}")
+    response = Net::HTTP.post_form(uri, "email": @email, "password": @password)
+    data = JSON.parse(response.body)
+    if response.is_a?(Net::HTTPSuccess)
+      session[:user_id] = data["localId"]
+      session[:data] = data
+      redirect_to index_path, notice: "You have successfully logged in"
+    end
+  end
+
+  def logout
+    session.clear
+    redirect_to root_path, notice: "You have successfully logged out"
+  end
+
+  private
+
+  def set_user_data
+    @email = params[:email]
+    @password = params[:password]
+  end
+
+  def authenticate_user
+    redirect_to root_path, notice: "You must be logged in to access this page" unless current_user
+  end
+
+end

@@ -1,0 +1,11 @@
+<div class="container">
+    <div>
+        <h1>Videos</h1>
+    </div>
+</div>
+<div class="container">
+    <div class="row mt-5">
+        <h3><%= session[:data]["email"]  %></h3>
+        <%= button_to "Se déconnecter", logout_path, class:"btn btn-danger" %>
+    </div>
+</div>

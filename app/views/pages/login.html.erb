@@ -1,0 +1,19 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h2>Se connecter</h2>
+            <%= form_with url: login_path, local: true, method: :post do |f| %>
+                <div class="mb-3" >
+                    <%= f.label :email, class:"form-control" %>
+                    <%= f.text_field :email, type: "email", autofocus: "true", class:"form-control" %>
+                </div>
+                <div class="mb-3" >
+                    <%= f.label :password, class:"form-control" %>
+                    <%= f.text_field :password, type: "password", class:"form-control" %>
+                </div>
+                <%= f.submit "Se connecter", class:"btn btn-primary" %>
+            <% end %>
+            <%= link_to "S'inscrire", signup_path %>
+        </div>
+    </div>
+</div>
