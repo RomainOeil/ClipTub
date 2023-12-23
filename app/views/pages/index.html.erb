@@ -2,6 +2,15 @@
     <div>
         <h1>Videos</h1>
     </div>
+    <div>
+        <% @videos.each do |video| %>
+            <div class="col-8 offset-2">
+                <h2><%= video.title %></h2>
+                <%= video_tag video.link, :controls => true %>
+                <h3><%= video.user.get["name"] %></h3>
+            </div>
+        <% end %>
+    </div>
 </div>
 <div class="container">
     <div class="row mt-5">

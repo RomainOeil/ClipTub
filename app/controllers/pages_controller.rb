@@ -6,9 +6,10 @@ require 'byebug'
 class PagesController < ApplicationController
   before_action :set_user_data, only: [:signup, :login]
   before_action :authenticate_user, except: [:signup, :login]
+  before_action :get_videos_service, only: [:index]
 
   def index
-    byebug
+    @videos = @videos_service.all
   end
 
   def signup
@@ -47,4 +48,7 @@ class PagesController < ApplicationController
     redirect_to root_path, notice: "You must be logged in to access this page" unless current_user
   end
 
+  def get_videos_service
+    @videos_service = Videos.new
+  end
 end
