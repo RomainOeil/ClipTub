@@ -37,6 +37,16 @@ class PagesController < ApplicationController
     data = JSON.parse(response.body)
     session[:user_id] = data["localId"]
     session[:data] = data
+    byebug
+    if response.is_a?(Net::HTTPSuccess)
+      firestore = Google::Cloud::Firestore.new project_id: "cliptube-6dc76",
+              keyfile: Rails.application.credentials.keyfile
+      doc_ref = firestore.doc "Users/#{session[:user_id]}"
+      doc_ref.set({
+        name: params[:name],
+        userId: session[:user_id]
+      })
+    end
     redirect_to index_path, notice: "You have successfully signed up" if response.is_a?(Net::HTTPSuccess)
   end
 
