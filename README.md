@@ -1,24 +1,9 @@
-# README
+# CLIPTUBE
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+L'inscription passe utilise Firenase Authentificate, il faut un mail, un pseudo et un mot de passe pour s'inscrire.
 
-Things you may want to cover:
+Il est possible de voir toutes les vidéos mises en ligne sauf celles marquées comme privée (au moins que l'uploadeur soit la personne connecté)
 
-* Ruby version
+Pour la mise en ligne d'une vidéo, il suffit de fournir la vidéo, un titre, un jeu et si elle est privée.
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Il est possible de trier les vidéos selon le jeu ou le pseudo de la personne (ils doivent être écrit parfaitement)
