@@ -2,14 +2,28 @@ require 'net/http'
 require 'uri'
 require 'json'
 require 'byebug'
+require 'google/cloud/firestore'
+require 'google/cloud/storage'
 
 class PagesController < ApplicationController
   before_action :set_user_data, only: [:signup, :login]
   before_action :authenticate_user, except: [:signup, :login]
-  before_action :get_videos_service, only: [:index]
+  before_action :get_videos_service, only: [:index, :select_game, :select_user]
 
   def index
     @videos = @videos_service.all
+  end
+
+  def select_game
+    @videos_service.by_game(params[:game])
+    @videos = @videos_service.all
+    render :index
+  end
+
+  def select_user
+    @videos_service.by_user(params[:user])
+    @videos = @videos_service.all
+    render :index
   end
 
   def signup
@@ -51,4 +65,25 @@ class PagesController < ApplicationController
   def get_videos_service
     @videos_service = Videos.new
   end
+
+  def new
+    @video = Video.new
+  end
+
+  def create
+    video = params[:video]
+    byebug
+    if video
+      bucket_name = "cliptube-6dc76.appspot.com"
+      storage = Google::Cloud::Storage.new project_id: "cliptube-6dc76",
+        keyfile: Rails.application.credentials.keyfile
+      bucket = storage.bucket bucket_name
+      file = bucket.create_file(video.tempfile, video.original_filename)
+      puts "Uploaded #{file.name}"
+      render plain: 'Video uploaded successfully'
+    else
+      render plain: 'No video file provided', status: :unprocessable_entity
+    end
+  end
+
 end

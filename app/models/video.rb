@@ -1,5 +1,5 @@
 class Video
-    attr_accessor :title, :user, :link
+    attr_accessor :title, :user, :link, :game, :is_private
 
     def initialize(video = {})
         @firestore = Google::Cloud::Firestore.new project_id: "cliptube-6dc76",
@@ -7,6 +7,8 @@ class Video
         self.title = video[:title] unless video.nil?
         self.user = video[:user] unless video.nil?
         self.link = video[:link] unless video.nil?
+        self.game = video[:game] unless video.nil?
+        self.is_private = video[:private] unless video.nil?
     end
 
     def save(_title, current_user)

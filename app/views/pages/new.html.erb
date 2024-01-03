@@ -1,0 +1,28 @@
+<head>
+    <%= csrf_meta_tags %>
+</head>
+<%= button_to "Voir les vidéos", index_path, method: :get, id: "index-button" %>
+<%= form_with(url: index_path, method: :post, local: false, html: { id: 'upload-form', multipart: true, remote: true }) do |form| %>
+  <div>
+    <legend>Titre</legend>
+    <%= form.text_field :title, id:'video-title' %>
+  </div>
+  <div>
+    <legend>Jeu</legend>
+    <%= form.text_field :game, id:'video-game' %>
+  </div>
+  <%= form.file_field :video, accept: 'video/*', style: 'display: none;', id: 'video-file' %>
+  <div id="drop-area" ondragover="Video.handleDragOver(event);" ondrop="Video.handleFileDrop(event);">
+    <p>Drag and drop a video file here or click to select one.</p>
+  </div>
+  <div>
+    Privée: <%= form.check_box :private, id:'video-private' %>
+  </div>
+  <%= form.button 'Upload Video', type: 'button', id: "submit", onclick: "Video.uploadVideo('#{session[:user_id]}')" %>
+<% end %>
+
+<script src="https://www.gstatic.com/firebasejs/9.0.2/firebase-app.js" type="module"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.2/firebase-storage.js" type="module"></script>
+<%= javascript_import_module_tag "video" %>
+<script>
+</script>

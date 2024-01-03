@@ -18,4 +18,21 @@ class Videos
             all << Video.new(video_ref)
         end
     end
+
+    def by_game(game)
+        self.all = []
+
+        videos_ref = @firestore.col("Videos").where("game", "==", game).order(:title, :desc)
+        videos_ref.get do |video_ref|
+            all << Video.new(video_ref)
+        end
+    end
+
+    def by_user(user)
+        self.all = []
+        videos_ref = @firestore.col("Videos").where("user", "==", user).order(:title, :desc)
+        videos_ref.get do |video_ref|
+            all << Video.new(video_ref)
+        end
+    end
 end
