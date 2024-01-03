@@ -12,6 +12,11 @@ class PagesController < ApplicationController
 
   def index
     @videos = @videos_service.all
+    firestore = Google::Cloud::Firestore.new project_id: "cliptube-6dc76",
+            keyfile: Rails.application.credentials.keyfile
+    doc_ref = firestore.doc "Users/#{session[:user_id]}"
+    user = doc_ref.get
+    session[:name] = user.data[:name]
   end
 
   def select_game

@@ -36,3 +36,4 @@
 
 # Ignore keyfile for Google Cloud Storage
 keyfile.json
+.byebug_history

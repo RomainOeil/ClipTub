@@ -17,12 +17,14 @@
     <% end %>
     <div>
         <% @videos.each do |video| %>
-            <div class="col-8 offset-2">
-                <h2><%= video.title %></h2>
-                <%= video_tag video.link, :controls => true %>
-                <h3><%= video.user %></h3>
-                <h3><%= video.game %></h3>
-            </div>
+            <% if not video.is_private or (video.user == session[:name] )%>
+                <div class="col-8 offset-2">
+                    <h2><%= video.title %></h2>
+                    <%= video_tag video.link, :controls => true %>
+                    <h3><%= video.user %></h3>
+                    <h3><%= video.game %></h3>
+                </div>
+            <% end %>
         <% end %>
     </div>
 </div>
