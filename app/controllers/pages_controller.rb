@@ -37,7 +37,6 @@ class PagesController < ApplicationController
     data = JSON.parse(response.body)
     session[:user_id] = data["localId"]
     session[:data] = data
-    byebug
     if response.is_a?(Net::HTTPSuccess)
       firestore = Google::Cloud::Firestore.new project_id: "cliptube-6dc76",
               keyfile: Rails.application.credentials.keyfile

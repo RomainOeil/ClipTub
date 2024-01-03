@@ -17,7 +17,7 @@
     <% end %>
     <div>
         <% @videos.each do |video| %>
-            <% if not video.is_private or (video.user == session[:name] )%>
+            <% if not video.is_private or (findUserName(video.user) == session[:name] )%>
                 <div class="col-8 offset-2">
                     <h2><%= video.title %></h2>
                     <%= video_tag video.link, :controls => true %>

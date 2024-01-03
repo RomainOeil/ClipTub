@@ -11,7 +11,7 @@
     <legend>Jeu</legend>
     <%= form.text_field :game, id:'video-game' %>
   </div>
-  <%= form.file_field :video, accept: 'video/*', style: 'display: none;', id: 'video-file' %>
+  <%= form.file_field :video, accept: 'video/*', style: 'border: solid;', id: 'video-file' %>
   <div id="drop-area" ondragover="Video.handleDragOver(event);" ondrop="Video.handleFileDrop(event);">
     <p>Drag and drop a video file here or click to select one.</p>
   </div>
