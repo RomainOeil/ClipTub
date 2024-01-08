@@ -19,12 +19,13 @@
     <div>
         <% @videos.each do |video| %>
             <% if not video.is_private or (findUserName(video.user) == session[:name] )%>
-                <div class="col-8 offset-2">
-                    <h2><%= video.title %></h2>
+                <div class="col-8 offset-2", style="border: solid;">
+                    <h2><%= video.title %> <%= video.is_private ? "- Privée" : ""%></h2>
                     <%= video_tag video.link, :controls => true %>
                     <h3><%= findUserName(video.user) %></h3>
                     <h3><%= video.game %></h3>
                 </div>
+                <p></p>
             <% end %>
         <% end %>
     </div>

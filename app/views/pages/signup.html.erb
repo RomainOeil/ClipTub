@@ -5,15 +5,15 @@
             <%= form_with url: signup_path, local: true, method: :post do |f| %>
                 <div class="mb-3" >
                     <%= f.label :email, class:"form-control" %>
-                    <%= f.text_field :email, type: "email", autofocus: "true", class:"form-control" %>
+                    <%= f.text_field :email, type: "email", autofocus: "true", class:"form-control", required: true %>
                 </div>
                 <div>
                     <%= f.label :name, class:"form-control" %>
-                    <%= f.text_field :name, class:"form-control", type: "username" %>
+                    <%= f.text_field :name, class:"form-control", type: "username", required: true %>
                 </div>
                 <div class="mb-3" >
                     <%= f.label :password, class:"form-control" %>
-                    <%= f.text_field :password, type: "password", class:"form-control" %>
+                    <%= f.text_field :password, type: "password", class:"form-control", required: true %>
                     <p>Le mot de passe doit contenir 6 caractères minimum</p>
                 </div>
                 <%= f.submit "S'inscrire", class:"btn btn-primary" %>
